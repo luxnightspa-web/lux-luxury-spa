@@ -1,0 +1,38 @@
+name: Lux Spa live site check
+
+on:
+  push:
+    branches: [staging, main]
+  schedule:
+    - cron: "17 2 * * *" # 7:47 AM IST, daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check luxluxuryspa.com
+        run: |
+          set -euo pipefail
+          site=https://luxluxuryspa.com
+          curl -fsSL --retry 3 --retry-delay 10 --max-time 30 "$site/" -o page.html
+
+          check() {
+            grep -qF -- "$1" page.html || { echo "::error::Missing on home page: $1"; exit 1; }
+          }
+          check 'rel="canonical" href="https://luxluxuryspa.com/"'
+          check 'tel:+918306833139'
+          check '"@type":"DaySpa"'
+          check 'Nirman Nagar'
+
+          if grep -qiE '<meta name="robots"[^>]*noindex' page.html; then
+            echo "::error::Home page is set to noindex"
+            exit 1
+          fi
+
+          curl -fsSL --max-time 30 "$site/sitemap_index.xml" -o sitemap.xml
+          grep -qF '<sitemapindex' sitemap.xml
+          echo "All checks passed"
