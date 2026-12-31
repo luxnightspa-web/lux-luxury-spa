@@ -1,0 +1,18 @@
+# Lux Luxury Spa
+
+> A 24-hour spa and massage centre in Nirman Nagar, Jaipur, offering full body, deep tissue, aromatherapy, herbal and couple massage in private rooms.
+
+- Address: 2nd Floor, Above Radhika Sweets, 818 Jan Path, Nirman Nagar, Jaipur, RJ 302019
+- Phone and WhatsApp: +91 83068 33139
+- Hours: Open 24 Hours (Monday–Sunday)
+
+## Pages
+
+- [Home](https://luxluxuryspa.com/)
+- [Services](https://luxluxuryspa.com/services/)
+- [Full body massage](https://luxluxuryspa.com/services/full-body-massage-jaipur/)
+- [Couple spa suite](https://luxluxuryspa.com/services/couple-spa-suite/)
+- [Aromatherapy and deep tissue](https://luxluxuryspa.com/services/aromatherapy-deep-tissue/)
+- [Gift cards](https://luxluxuryspa.com/gift-cards/)
+- [Contact](https://luxluxuryspa.com/contact/)
+- [How to reach us](https://luxluxuryspa.com/how-to-reach/)
