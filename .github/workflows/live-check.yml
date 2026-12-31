@@ -33,6 +33,7 @@ jobs:
             exit 1
           fi
 
+          # WordPress serves a sitemap index; the static site redirects this address to /sitemap.xml.
           curl -fsSL --max-time 30 "$site/sitemap_index.xml" -o sitemap.xml
-          grep -qF '<sitemapindex' sitemap.xml
+          grep -qE '<sitemapindex|<urlset' sitemap.xml
           echo "All checks passed"

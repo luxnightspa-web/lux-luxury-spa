@@ -1,0 +1,52 @@
+# Lux Luxury Spa: Hostinger (Apache / LiteSpeed). Copied into ./out by `npm run build`.
+# luxspa.pro only reaches these rules if it is parked on, or aliased to, this same site.
+# Keeping WordPress instead? Copy only parts 1 and 4 ABOVE the "# BEGIN WordPress" line.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Leave SSL certificate checks alone.
+RewriteRule ^\.well-known/ - [L]
+
+# 1. Old domain. Known pages keep their path; everything else goes to the home page.
+RewriteCond %{HTTP_HOST} ^(www\.)?luxspa\.pro\.?(:\d+)?$ [NC]
+RewriteRule ^(services/full-body-massage-jaipur|services/couple-spa-suite|services/aromatherapy-deep-tissue|services|gift-cards|contact|how-to-reach|privacy-policy)/?$ https://luxluxuryspa.com/$1/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?luxspa\.pro\.?(:\d+)?$ [NC]
+RewriteRule ^ https://luxluxuryspa.com/ [R=301,L]
+
+# 2. WordPress addresses that no longer exist.
+RewriteRule ^lux-luxury-spa/?$ https://luxluxuryspa.com/ [R=301,L]
+RewriteRule ^(sitemap_index|page-sitemap|post-sitemap)\.xml$ https://luxluxuryspa.com/sitemap.xml [R=301,L]
+RewriteRule ^(comments/)?feed/?$ https://luxluxuryspa.com/ [R=301,L]
+RewriteRule ^author/ https://luxluxuryspa.com/ [R=301,L]
+
+# 3. One address per page: no /index.html, always a trailing slash.
+RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?index\.html[?\s]
+RewriteRule ^(.*/)?index\.html$ https://luxluxuryspa.com/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://luxluxuryspa.com/$1/ [R=301,L]
+
+# 4. www and http. X-Forwarded-Proto is checked because Cloudflare sits in front;
+#    without it, "Flexible" SSL would loop forever.
+RewriteCond %{HTTP_HOST} ^www\.luxluxuryspa\.com\.?(:\d+)?$ [NC]
+RewriteRule ^(.*)$ https://luxluxuryspa.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^luxluxuryspa\.com\.?(:\d+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://luxluxuryspa.com/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt)$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>

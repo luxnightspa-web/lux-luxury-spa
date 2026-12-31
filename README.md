@@ -1,11 +1,18 @@
-<div align="center">
+# Lux Luxury Spa website
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static Next.js site for https://luxluxuryspa.com/, with Business Profile and Google Ads drafts.
+Pushing to this repo does not publish anything.
 
-  <h1>Built with AI Studio</h2>
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run check   # type check, build to ./out, then audit every page
+```
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+| Change | File |
+| --- | --- |
+| Name, address, phone, hours, tracking IDs | `lib/site.ts` |
+| Page titles, descriptions, sitemap dates | `lib/pages.ts` |
+| Redirects | `public/.htaccess`, `deploy/nginx.conf`, `vercel.json` (keep all three the same) |
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+Read next: [audit](docs/AUDIT.md), [going live](docs/DEPLOY.md), [tracking](docs/TRACKING.md), [Business Profile](marketing/gbp/README.md), [Google Ads](marketing/google-ads/README.md).
