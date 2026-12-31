@@ -26,8 +26,8 @@ Source: public pages, plus read-only checks of Business Profile, Tag Manager and
 
 ## Already good
 
-HTTPS redirect is a single 301, canonicals are self-referencing, 24-hour opening hours are valid, the sitemap has no errors, and call taps record a conversion.
+`http://luxluxuryspa.com`, `https://www.luxluxuryspa.com` and `https://luxspa.pro` each reach the main domain in a single 301, canonicals are self-referencing, 24-hour opening hours are valid, the sitemap has no errors, and call taps record a conversion.
 
 ## Not tested
 
-`www.luxluxuryspa.com` and `luxspa.pro` were blocked by the network settings of the build environment. Page speed was not measured on real devices.
+The plain `http://` versions of `www.luxluxuryspa.com` and `luxspa.pro` could not be reached from the build environment; their `https://` versions were checked. Page speed was not measured on real devices.

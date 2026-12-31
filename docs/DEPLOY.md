@@ -22,8 +22,8 @@
 | `/lux-luxury-spa/`, `/feed/`, `/author/...` | `/` |
 | `/sitemap_index.xml` | `/sitemap.xml` |
 
-- `luxspa.pro` must point at the same site as a parked domain, with its own SSL certificate, before its rules can work.
-- `www.luxluxuryspa.com` needs a DNS record and SSL too.
+- `https://luxspa.pro` and `https://www.luxluxuryspa.com` already answer with one 301 to the main domain (checked 31 December 2026). Keep both working after launch.
+- `luxspa.pro` currently sends every page to `/`. That redirect is made outside this site, so the page-by-page rules above only apply if the domain is later attached to it.
 - Today `/contact/` redirects to `/how-to-reach/`, and browsers remember that. So `/how-to-reach/` stays a real page: redirecting it back to `/contact/` would trap returning visitors in a loop.
 - Nginx: `deploy/nginx.conf`. Vercel: `vercel.json` (add all four domains; Vercel's own http to https redirect is a 308, which Google treats like a 301).
 
